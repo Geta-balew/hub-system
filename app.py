@@ -96,6 +96,7 @@ def init_db():
     conn.close()
 
 # ========== PUBLIC BOOKING PAGE ==========
+@app.route('/', methods=['GET', 'POST'])
 @app.route('/book', methods=['GET', 'POST'])
 def public_book():
     booked = False
@@ -123,7 +124,7 @@ def public_book():
     return render_template('public_booking.html', booked=booked, today=today)
 
 # ========== DASHBOARD ==========
-@app.route('/')
+@app.route('/admin')
 def dashboard():
     conn = get_db()
 
