@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethio Computer School - Hub Services</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0d1b2e;
+            --navy2: #162033;
+            --navy3: #1a2744;
+            --gold: #f5a623;
+            --gold2: #ffb800;
+            --gold-light: #fff3cd;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--navy); color: #fff; font-family: 'Segoe UI', sans-serif; }
+
+        /* NAV */
+        nav {
+            background: var(--navy2);
+            padding: 14px 0;
+            position: sticky; top: 0; z-index: 999;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+        }
+        .nav-inner { max-width: 1100px; margin: 0 auto; padding: 0 20px;
+            display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: var(--gold);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; font-weight: 900; color: var(--navy);
+        }
+        .logo-text { font-size: 18px; font-weight: 700; }
+        .logo-text span { color: var(--gold); }
+        .nav-btn {
+            background: var(--gold); color: var(--navy);
+            border: none; padding: 9px 22px; border-radius: 25px;
+            font-weight: 700; font-size: 14px; cursor: pointer;
+            text-decoration: none; transition: all 0.2s;
+        }
+        .nav-btn:hover { background: var(--gold2); color: var(--navy); transform: translateY(-1px); }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy3) 100%);
+            padding: 70px 20px 60px;
+            text-align: center;
+            position: relative; overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute; top: -100px; right: -100px;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(245,166,35,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-badge {
+            background: rgba(245,166,35,0.15);
+            border: 1px solid rgba(245,166,35,0.3);
+            color: var(--gold);
+            padding: 6px 18px; border-radius: 20px;
+            font-size: 13px; font-weight: 600;
+            display: inline-block; margin-bottom: 20px;
+        }
+        .hero h1 { font-size: 42px; font-weight: 800; margin-bottom: 15px; line-height: 1.2; }
+        .hero h1 span { color: var(--gold); }
+        .hero p { color: rgba(255,255,255,0.6); font-size: 17px; max-width: 550px; margin: 0 auto 30px; }
+        .hero-stats {
+            display: flex; justify-content: center; gap: 40px; margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat .num { font-size: 28px; font-weight: 800; color: var(--gold); }
+        .hero-stat .label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 3px; }
+
+        /* SERVICES */
+        .section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+        .section-title h2 { font-size: 32px; font-weight: 800; margin-bottom: 10px; }
+        .section-title h2 span { color: var(--gold); }
+        .section-title p { color: rgba(255,255,255,0.5); font-size: 15px; }
+
+        .service-card {
+            background: var(--navy2);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold2));
+            transform: scaleX(0); transition: transform 0.3s;
+        }
+        .service-card:hover { border-color: rgba(245,166,35,0.3); transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3); }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card.selected {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px rgba(245,166,35,0.2), 0 15px 40px rgba(0,0,0,0.3);
+        }
+        .service-icon {
+            width: 60px; height: 60px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 26px; margin-bottom: 18px;
+        }
+        .service-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+        .service-card p { color: rgba(255,255,255,0.5); font-size: 14px; margin-bottom: 20px; line-height: 1.6; }
+        .price-box {
+            background: rgba(245,166,35,0.08);
+            border: 1px solid rgba(245,166,35,0.2);
+            border-radius: 12px; padding: 14px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .price-amount { font-size: 24px; font-weight: 800; color: var(--gold); }
+        .price-unit { font-size: 12px; color: rgba(255,255,255,0.4); }
+        .select-badge {
+            position: absolute; top: 16px; right: 16px;
+            background: var(--gold); color: var(--navy);
+            width: 28px; height: 28px; border-radius: 50%;
+            display: none; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 700;
+        }
+        .service-card.selected .select-badge { display: flex; }
+        .features { list-style: none; margin-bottom: 20px; }
+        .features li {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 7px;
+        }
+        .features li i { color: var(--gold); font-size: 14px; }
+
+        /* BOOKING FORM */
+        .booking-section {
+            background: var(--navy2);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding: 60px 20px;
+        }
+        .booking-form-wrap {
+            max-width: 750px; margin: 0 auto;
+            background: var(--navy3);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .form-label { color: rgba(255,255,255,0.8); font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+        .form-control, .form-select {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff; border-radius: 10px; padding: 11px 14px;
+            font-size: 14px;
+        }
+        .form-control:focus, .form-select:focus {
+            background: rgba(255,255,255,0.08);
+            border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,166,35,0.15);
+            color: #fff;
+        }
+        .form-select option { background: var(--navy2); color: #fff; }
+        .form-control::placeholder { color: rgba(255,255,255,0.25); }
+        .submit-btn {
+            background: linear-gradient(135deg, var(--gold), var(--gold2));
+            color: var(--navy); border: none;
+            padding: 15px 40px; border-radius: 50px;
+            font-size: 16px; font-weight: 800;
+            width: 100%; cursor: pointer;
+            transition: all 0.2s; letter-spacing: 0.3px;
+        }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245,166,35,0.3); }
+
+        /* TOTAL BOX */
+        .total-box {
+            background: rgba(245,166,35,0.08);
+            border: 1px solid rgba(245,166,35,0.2);
+            border-radius: 14px; padding: 16px 20px;
+            margin-bottom: 20px;
+        }
+        .total-box .label { font-size: 13px; color: rgba(255,255,255,0.5); }
+        .total-box .amount { font-size: 28px; font-weight: 800; color: var(--gold); }
+
+        /* SUCCESS */
+        .success-box {
+            display: none;
+            background: rgba(40,167,69,0.1);
+            border: 1px solid rgba(40,167,69,0.3);
+            border-radius: 16px; padding: 30px;
+            text-align: center; margin-top: 20px;
+        }
+        .success-box i { font-size: 48px; color: #28a745; margin-bottom: 12px; display: block; }
+
+        /* TESTIMONIALS / WHY */
+        .why-card {
+            background: var(--navy2);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px; padding: 24px;
+            text-align: center;
+        }
+        .why-card i { font-size: 32px; color: var(--gold); margin-bottom: 12px; display: block; }
+        .why-card h5 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+        .why-card p { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+        /* FOOTER */
+        footer {
+            background: var(--navy2);
+            border-top: 1px solid rgba(255,255,255,0.06);
+            padding: 30px 20px; text-align: center;
+        }
+        footer p { color: rgba(255,255,255,0.4); font-size: 13px; }
+        footer span { color: var(--gold); font-weight: 700; }
+
+        /* FLOATING BUTTONS */
+        .float-btns {
+            position: fixed; right: 20px; bottom: 30px;
+            display: flex; flex-direction: column; gap: 10px; z-index: 999;
+        }
+        .float-btn {
+            display: flex; align-items: center; gap: 8px;
+            padding: 11px 18px; border-radius: 30px;
+            font-size: 13px; font-weight: 700;
+            text-decoration: none; color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+        .float-btn:hover { transform: translateX(-3px); color: #fff; }
+        .float-btn.telegram { background: #229ED9; }
+        .float-btn.whatsapp { background: #25D366; }
+
+        /* STEP INDICATOR */
+        .step-indicator {
+            display: flex; align-items: center; justify-content: center;
+            gap: 0; margin-bottom: 30px;
+        }
+        .step { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .step-circle {
+            width: 36px; height: 36px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 14px;
+            background: rgba(255,255,255,0.08);
+            color: rgba(255,255,255,0.4);
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        .step.active .step-circle { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+        .step.done .step-circle { background: #28a745; color: #fff; border-color: #28a745; }
+        .step-label { font-size: 11px; color: rgba(255,255,255,0.4); }
+        .step.active .step-label { color: var(--gold); }
+        .step-line { flex: 1; max-width: 60px; height: 2px; background: rgba(255,255,255,0.1); margin-bottom: 18px; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .booking-form-wrap { padding: 24px; }
+            .hero-stats { gap: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <div class="logo">
+            <div class="logo-icon">E</div>
+            <div class="logo-text"><span>Ethio</span> Computer School</div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+            <a href="{{ url_for('dashboard') }}" style="color:rgba(255,255,255,0.5); font-size:13px; text-decoration:none;">
+                <i class="bi bi-lock me-1"></i>Admin
+            </a>
+            <a href="#book" class="nav-btn">አሁን ይያዙ</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-badge"><i class="bi bi-stars me-1"></i>Ethio Computer School Hub</div>
+    <h1>ለሥራዎ የሚሆን <span>ቦታ</span><br>ፈልጎ አግኝ</h1>
+    <p>Work Space፣ Meeting Room፣ Production Room — ሁሉም በቀላሉ ይያዙ</p>
+    <a href="#book" class="nav-btn" style="font-size:16px; padding:13px 35px;">
+        <i class="bi bi-calendar-check me-2"></i>ቦታ ይያዙ
+    </a>
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <div class="num">200</div>
+            <div class="label">Work Space (ብር/ቀን)</div>
+        </div>
+        <div class="hero-stat">
+            <div class="num">450</div>
+            <div class="label">Meeting Room (ብር/ሰዓት)</div>
+        </div>
+        <div class="hero-stat">
+            <div class="num">600</div>
+            <div class="label">Production Room (ብር/ሰዓት)</div>
+        </div>
+    </div>
+</div>
+
+<!-- SERVICES -->
+<div class="section" id="services">
+    <div class="section-title">
+        <h2>የ<span>Hub</span> ሰርቪሶቻችን</h2>
+        <p>የሚፈልጉትን ሰርቪስ ይምረጡ — ከዚህ በታች ቦታ ይያዙ</p>
+    </div>
+    <div class="row g-4">
+
+        <!-- Workspace -->
+        <div class="col-md-4">
+            <div class="service-card" onclick="selectService('workspace', 200, 'day')" id="card-workspace">
+                <div class="select-badge"><i class="bi bi-check"></i></div>
+                <div class="service-icon" style="background: rgba(21,101,192,0.15);">
+                    <i class="bi bi-laptop" style="color:#4fc3f7;"></i>
+                </div>
+                <h3>Work Space</h3>
+                <p>ፀጥ ባለ እና ፈጠራ ለሚፈጥር ሥራ የሚሆን ምቹ የሥራ ቦታ</p>
+                <ul class="features">
+                    <li><i class="bi bi-check-circle-fill"></i> ፈጣን WiFi ኢንተርኔት</li>
+                    <li><i class="bi bi-check-circle-fill"></i> 24/7 ኤሌክትሪክ</li>
+                    <li><i class="bi bi-check-circle-fill"></i> ምቹ ወንበር እና ጠረጴዛ</li>
+                    <li><i class="bi bi-check-circle-fill"></i> ቡና / ሻይ</li>
+                </ul>
+                <div class="price-box">
+                    <div>
+                        <div class="price-amount">200 ብር</div>
+                        <div class="price-unit">ለቀን (ፍላት ሬት)</div>
+                    </div>
+                    <button class="nav-btn" style="font-size:13px; padding:8px 18px;"
+                            onclick="event.stopPropagation(); selectAndScroll('workspace', 200, 'day')">
+                        ይያዙ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meeting Room -->
+        <div class="col-md-4">
+            <div class="service-card" onclick="selectService('meeting_room', 450, 'hour')" id="card-meeting_room">
+                <div class="select-badge"><i class="bi bi-check"></i></div>
+                <div class="service-icon" style="background: rgba(106,27,154,0.15);">
+                    <i class="bi bi-camera-video" style="color:#ce93d8;"></i>
+                </div>
+                <h3>Meeting Room</h3>
+                <p>ለቡድን ስብሰባ፣ ፕሬዘንቴሽን እና ቃለ-መጠይቅ ምቹ ክፍል</p>
+                <ul class="features">
+                    <li><i class="bi bi-check-circle-fill"></i> Projector / Smart TV</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Whiteboard</li>
+                    <li><i class="bi bi-check-circle-fill"></i> እስከ 12 ሰዎች</li>
+                    <li><i class="bi bi-check-circle-fill"></i> ቪዲዮ ኮንፈረንስ</li>
+                </ul>
+                <div class="price-box">
+                    <div>
+                        <div class="price-amount">450 ብር</div>
+                        <div class="price-unit">ለሰዓት</div>
+                    </div>
+                    <button class="nav-btn" style="font-size:13px; padding:8px 18px;"
+                            onclick="event.stopPropagation(); selectAndScroll('meeting_room', 450, 'hour')">
+                        ይያዙ
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Production Room -->
+        <div class="col-md-4">
+            <div class="service-card" onclick="selectService('production_room', 600, 'hour')" id="card-production_room">
+                <div class="select-badge"><i class="bi bi-check"></i></div>
+                <div class="service-icon" style="background: rgba(46,125,50,0.15);">
+                    <i class="bi bi-mic" style="color:#a5d6a7;"></i>
+                </div>
+                <h3>Production Room</h3>
+                <p>ለቪዲዮ ቀረጻ፣ ፖድካስት፣ ሙዚቃ እና ኮንቴንት ክሬሽን</p>
+                <ul class="features">
+                    <li><i class="bi bi-check-circle-fill"></i> Soundproof ክፍል</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Professional Mic</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Ring Light + Camera</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Editing Software</li>
+                </ul>
+                <div class="price-box">
+                    <div>
+                        <div class="price-amount">600 ብር</div>
+                        <div class="price-unit">ለሰዓት</div>
+                    </div>
+                    <button class="nav-btn" style="font-size:13px; padding:8px 18px;"
+                            onclick="event.stopPropagation(); selectAndScroll('production_room', 600, 'hour')">
+                        ይያዙ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- WHY US -->
+<div style="background: var(--navy2); padding: 60px 20px; border-top: 1px solid rgba(255,255,255,0.05);">
+    <div style="max-width:1100px; margin:0 auto;">
+        <div class="section-title">
+            <h2>ለምን <span>Ethio Computer School</span>?</h2>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-3 col-6">
+                <div class="why-card">
+                    <i class="bi bi-wifi"></i>
+                    <h5>ፈጣን ኢንተርኔት</h5>
+                    <p>High-speed fiber ኢንተርኔት</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="why-card">
+                    <i class="bi bi-shield-check"></i>
+                    <h5>ደህንነት</h5>
+                    <p>24/7 Security & CCTV</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="why-card">
+                    <i class="bi bi-geo-alt"></i>
+                    <h5>ቦታ</h5>
+                    <p>ምቹ ማዕከላዊ ቦታ</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="why-card">
+                    <i class="bi bi-headset"></i>
+                    <h5>ድጋፍ</h5>
+                    <p>ሁሌም ዝግጁ የሆነ ቡድን</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BOOKING FORM -->
+<div class="booking-section" id="book">
+    <div class="booking-form-wrap">
+        <div class="step-indicator">
+            <div class="step active" id="step1">
+                <div class="step-circle">1</div>
+                <div class="step-label">ሰርቪስ</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step2">
+                <div class="step-circle">2</div>
+                <div class="step-label">ቀን / ሰዓት</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step" id="step3">
+                <div class="step-circle">3</div>
+                <div class="step-label">መረጃ</div>
+            </div>
+        </div>
+
+        <div class="text-center mb-4">
+            <h3 style="font-size:24px; font-weight:800;">ቦታ ይያዙ</h3>
+            <p style="color:rgba(255,255,255,0.4); font-size:14px;">ቅጹን ይሙሉ — ቡድናችን ያነጋግርዎታል</p>
+        </div>
+
+        <form method="POST" action="{{ url_for('public_book') }}" id="bookingForm">
+            <div class="row g-3">
+                <!-- Service Selection -->
+                <div class="col-12">
+                    <label class="form-label">ሰርቪስ ይምረጡ <span style="color:var(--gold);">*</span></label>
+                    <select name="service_type" class="form-select" required id="formService" onchange="onServiceChange()">
+                        <option value="">-- ሰርቪስ ይምረጡ --</option>
+                        <option value="workspace">Work Space — 200 ብር/ቀን</option>
+                        <option value="meeting_room">Meeting Room — 450 ብር/ሰዓት</option>
+                        <option value="production_room">Production Room — 600 ብር/ሰዓት</option>
+                    </select>
+                </div>
+
+                <!-- Date -->
+                <div class="col-md-4">
+                    <label class="form-label">ቀን <span style="color:var(--gold);">*</span></label>
+                    <input type="date" name="booking_date" class="form-control" required id="formDate"
+                           min="{{ today }}">
+                </div>
+
+                <!-- Time -->
+                <div class="col-md-4" id="startDiv">
+                    <label class="form-label">የጀመሩበት ሰዓት</label>
+                    <input type="time" name="start_time" class="form-control" id="formStart" onchange="calcFormHours()">
+                </div>
+                <div class="col-md-4" id="endDiv">
+                    <label class="form-label">የጨረሱበት ሰዓት</label>
+                    <input type="time" name="end_time" class="form-control" id="formEnd" onchange="calcFormHours()">
+                </div>
+
+                <!-- Hours -->
+                <div class="col-md-6" id="hoursFormDiv">
+                    <label class="form-label">ሰዓታት (ቁጥር)</label>
+                    <input type="number" name="hours" class="form-control" id="formHours"
+                           min="0.5" step="0.5" value="1" onchange="calcTotal()">
+                </div>
+
+                <!-- Name -->
+                <div class="col-md-6">
+                    <label class="form-label">ሙሉ ስም <span style="color:var(--gold);">*</span></label>
+                    <input type="text" name="client_name" class="form-control" required placeholder="ስምዎን ያስገቡ">
+                </div>
+
+                <!-- Phone -->
+                <div class="col-md-6">
+                    <label class="form-label">ስልክ ቁጥር <span style="color:var(--gold);">*</span></label>
+                    <input type="tel" name="phone" class="form-control" required placeholder="09XX XXX XXX">
+                </div>
+
+                <!-- Notes -->
+                <div class="col-12">
+                    <label class="form-label">ተጨማሪ ጥያቄ (አስፈላጊ ካልሆነ ባዶ ይተው)</label>
+                    <textarea name="notes" class="form-control" rows="2"
+                              placeholder="ልዩ ፍላጎቶ ካሉ ይፃፉ..."></textarea>
+                </div>
+
+                <!-- Total -->
+                <div class="col-12">
+                    <div class="total-box" id="totalBox" style="display:none;">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="label">ጠቅላላ ዋጋ</div>
+                                <div class="amount" id="totalAmount">0 ብር</div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-size:12px; color:rgba(255,255,255,0.4);" id="totalDetail"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="submit-btn">
+                        <i class="bi bi-calendar-check me-2"></i>ቦታ ይያዙ — ቡድናችን ያነጋግርዎታል
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Success Message -->
+        {% if booked %}
+        <div class="success-box" style="display:block;">
+            <i class="bi bi-check-circle-fill"></i>
+            <h4>ምዝገባ ተሳክቷል!</h4>
+            <p style="color:rgba(255,255,255,0.6);">ቡድናችን በቅርቡ ያነጋግርዎታል። አመሰግናለሁ!</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <div style="margin-bottom:12px;">
+        <div class="logo" style="justify-content:center;">
+            <div class="logo-icon">E</div>
+            <div class="logo-text"><span>Ethio</span> Computer School</div>
+        </div>
+    </div>
+    <p>Hub Services — Work Space | Meeting Room | Production Room</p>
+    <p style="margin-top:8px;">© 2024 <span>Ethio Computer School</span>. All rights reserved.</p>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-btns">
+    <a href="https://t.me/ethiocomputerschool" target="_blank" class="float-btn telegram">
+        <i class="bi bi-telegram"></i> Telegram
+    </a>
+    <a href="https://wa.me/251900000000" target="_blank" class="float-btn whatsapp">
+        <i class="bi bi-whatsapp"></i> WhatsApp
+    </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const prices = { workspace: 200, meeting_room: 450, production_room: 600 };
+let selectedService = null;
+
+function selectService(service, price, unit) {
+    document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+    document.getElementById('card-' + service).classList.add('selected');
+    document.getElementById('formService').value = service;
+    selectedService = service;
+    onServiceChange();
+    updateSteps();
+}
+
+function selectAndScroll(service, price, unit) {
+    selectService(service, price, unit);
+    document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+}
+
+function onServiceChange() {
+    const service = document.getElementById('formService').value;
+    selectedService = service;
+    const isWorkspace = service === 'workspace';
+    document.getElementById('hoursFormDiv').style.display = isWorkspace ? 'none' : '';
+    document.getElementById('startDiv').style.display = isWorkspace ? 'none' : '';
+    document.getElementById('endDiv').style.display = isWorkspace ? 'none' : '';
+    calcTotal();
+    updateSteps();
+    // sync card highlight
+    if (service) {
+        document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+        const card = document.getElementById('card-' + service);
+        if (card) card.classList.add('selected');
+    }
+}
+
+function calcFormHours() {
+    const s = document.getElementById('formStart').value;
+    const e = document.getElementById('formEnd').value;
+    if (s && e) {
+        const [sh, sm] = s.split(':').map(Number);
+        const [eh, em] = e.split(':').map(Number);
+        const hours = ((eh * 60 + em) - (sh * 60 + sm)) / 60;
+        if (hours > 0) {
+            document.getElementById('formHours').value = hours.toFixed(1);
+            calcTotal();
+        }
+    }
+}
+
+function calcTotal() {
+    const service = document.getElementById('formService').value;
+    if (!service) { document.getElementById('totalBox').style.display = 'none'; return; }
+    const price = prices[service];
+    let total = 0, detail = '';
+    if (service === 'workspace') {
+        total = 200;
+        detail = '200 ብር × 1 ቀን';
+    } else {
+        const hours = parseFloat(document.getElementById('formHours').value) || 0;
+        total = price * hours;
+        detail = price + ' ብር × ' + hours + ' ሰዓት';
+    }
+    document.getElementById('totalAmount').textContent = total.toFixed(0) + ' ብር';
+    document.getElementById('totalDetail').textContent = detail;
+    document.getElementById('totalBox').style.display = total > 0 ? '' : 'none';
+}
+
+function updateSteps() {
+    const service = document.getElementById('formService').value;
+    const date = document.getElementById('formDate').value;
+    if (service) {
+        document.getElementById('step1').className = 'step done';
+        document.getElementById('step1').querySelector('.step-circle').innerHTML = '<i class="bi bi-check" style="font-size:16px;"></i>';
+        document.getElementById('step2').className = 'step active';
+    }
+    if (service && date) {
+        document.getElementById('step2').className = 'step done';
+        document.getElementById('step2').querySelector('.step-circle').innerHTML = '<i class="bi bi-check" style="font-size:16px;"></i>';
+        document.getElementById('step3').className = 'step active';
+    }
+}
+
+document.getElementById('formDate').addEventListener('change', updateSteps);
+
+// Set min date to today
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('formDate').min = today;
+</script>
+</body>
+</html>

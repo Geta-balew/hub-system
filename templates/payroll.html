@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% block page_title %}ደሞወዝ{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <div class="section-header">ደሞወዝ አስተዳደር</div>
+        <div class="section-sub">ወርሃዊ ደሞወዝ ሪፖርት</div>
+    </div>
+    <div class="d-flex gap-2 align-items-center">
+        <input type="month" class="form-control form-control-sm" id="monthFilter"
+               value="{{ month }}" onchange="window.location.href='?month='+this.value">
+        <form method="POST" action="{{ url_for('generate_payroll') }}">
+            <input type="hidden" name="month" value="{{ month }}">
+            <button type="submit" class="btn btn-success btn-sm">
+                <i class="bi bi-calculator me-1"></i>ደሞወዝ ያዘጋጁ
+            </button>
+        </form>
+    </div>
+</div>
+
+{% if records %}
+<div class="card mb-3" style="background: linear-gradient(135deg,#11998e,#38ef7d);">
+    <div class="card-body text-white py-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <div>
+                <div style="font-size:13px; opacity:.8;">{{ month }} ጠቅላላ ደሞወዝ</div>
+                <div style="font-size:28px; font-weight:700;">{{ "%.0f"|format(total) }} ብር</div>
+            </div>
+            <i class="bi bi-cash-stack" style="font-size:40px; opacity:.4;"></i>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead style="background:#f8f9fa;">
+                <tr>
+                    <th class="ps-3">ሰራተኛ</th>
+                    <th>ቦታ</th>
+                    <th>መሰረታዊ ደሞወዝ</th>
+                    <th>ቦናስ</th>
+                    <th>ቅናሽ</th>
+                    <th>ትርፍ ሰዓት</th>
+                    <th>ጠቅላላ</th>
+                    <th>ሁኔታ</th>
+                    <th>እርምጃ</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for r in records %}
+            <tr>
+                <td class="ps-3">
+                    <div style="width:32px;height:32px;background:linear-gradient(135deg,#11998e,#38ef7d);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:700;margin-right:8px;">
+                        {{ r.name[0] }}
+                    </div>
+                    {{ r.name }}
+                </td>
+                <td class="text-muted">{{ r.position }}</td>
+                <td>{{ "%.0f"|format(r.base_salary) }} ብር</td>
+                <td class="text-success">
+                    {% if r.bonus %}<span class="text-success">+{{ "%.0f"|format(r.bonus) }}</span>{% else %}-{% endif %}
+                </td>
+                <td class="text-danger">
+                    {% if r.deductions %}<span class="text-danger">-{{ "%.0f"|format(r.deductions) }}</span>{% else %}-{% endif %}
+                </td>
+                <td>
+                    {% if r.overtime_hours %}
+                    {{ "%.1f"|format(r.overtime_hours) }}ሰ / {{ "%.0f"|format(r.overtime_pay) }}ብር
+                    {% else %}-{% endif %}
+                </td>
+                <td><strong style="font-size:15px;">{{ "%.0f"|format(r.net_salary) }} ብር</strong></td>
+                <td>
+                    {% if r.status == 'paid' %}
+                    <span class="badge bg-success">ተከፍሏል</span>
+                    {% else %}
+                    <span class="badge bg-warning text-dark">በመጠባበቅ</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary btn-action"
+                            onclick="openPayrollModal({{ r.id }}, {{ r.bonus }}, {{ r.deductions }}, '{{ r.status }}')">
+                        <i class="bi bi-pencil"></i>
+                    </button>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+{% else %}
+<div class="card">
+    <div class="card-body text-center py-5">
+        <i class="bi bi-calculator" style="font-size:48px; color:#ccc;"></i>
+        <p class="mt-3 text-muted">{{ month }}ን ደሞወዝ ለማዘጋጀት "ደሞወዝ ያዘጋጁ" ይጫኑ</p>
+    </div>
+</div>
+{% endif %}
+
+<!-- Edit Modal -->
+<div class="modal fade" id="payrollModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">ደሞወዝ ያርምሙ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" id="payrollForm">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">ቦናስ (ብር)</label>
+                        <input type="number" name="bonus" id="bonusInput" class="form-control" min="0" step="0.01">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">ቅናሽ (ብር)</label>
+                        <input type="number" name="deductions" id="deductionsInput" class="form-control" min="0" step="0.01">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">ሁኔታ</label>
+                        <select name="status" id="statusInput" class="form-select">
+                            <option value="pending">በመጠባበቅ</option>
+                            <option value="paid">ተከፍሏል</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ዝጋ</button>
+                    <button type="submit" class="btn btn-primary">አስቀምጥ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+function openPayrollModal(id, bonus, deductions, status) {
+    document.getElementById('payrollForm').action = '/payroll/update/' + id;
+    document.getElementById('bonusInput').value = bonus || 0;
+    document.getElementById('deductionsInput').value = deductions || 0;
+    document.getElementById('statusInput').value = status;
+    new bootstrap.Modal(document.getElementById('payrollModal')).show();
+}
+</script>
+{% endblock %}

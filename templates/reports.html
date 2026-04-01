@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+{% block page_title %}ሪፖርት{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <div class="section-header">ወርሃዊ ሪፖርት</div>
+        <div class="section-sub">ገቢ፣ ሰራተኛ ፣ ደሞወዝ ማጠቃለያ</div>
+    </div>
+    <input type="month" class="form-control form-control-sm" style="width:auto;"
+           value="{{ month }}" onchange="window.location.href='?month='+this.value">
+</div>
+
+<!-- Revenue Summary -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h6 class="fw-bold mb-3"><i class="bi bi-bar-chart text-primary me-2"></i>{{ month }} - የሰርቪስ ገቢ</h6>
+        {% if revenue_by_service %}
+        <div class="table-responsive">
+        <table class="table align-middle">
+            <thead style="background:#f8f9fa;">
+                <tr>
+                    <th>ሰርቪስ</th>
+                    <th>ምዝገቦች</th>
+                    <th>ጠቅላላ ዋጋ</th>
+                    <th>የተከፈለ</th>
+                    <th>ያልተከፈለ</th>
+                    <th>ሁኔታ</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% set total_rev = namespace(val=0) %}
+            {% set total_paid = namespace(val=0) %}
+            {% for r in revenue_by_service %}
+            {% set total_rev.val = total_rev.val + r.total %}
+            {% set total_paid.val = total_paid.val + r.paid %}
+            <tr>
+                <td>
+                    {% if r.service_type == 'workspace' %}
+                    <span class="badge-service badge-workspace"><i class="bi bi-laptop me-1"></i>Work Space</span>
+                    {% elif r.service_type == 'meeting_room' %}
+                    <span class="badge-service badge-meeting"><i class="bi bi-camera-video me-1"></i>Meeting Room</span>
+                    {% else %}
+                    <span class="badge-service badge-production"><i class="bi bi-mic me-1"></i>Production Room</span>
+                    {% endif %}
+                </td>
+                <td>{{ r.count }}</td>
+                <td><strong>{{ "%.0f"|format(r.total) }} ብር</strong></td>
+                <td class="text-success"><strong>{{ "%.0f"|format(r.paid) }} ብር</strong></td>
+                <td class="text-danger">{{ "%.0f"|format(r.total - r.paid) }} ብር</td>
+                <td>
+                    <div class="progress" style="height:8px; width:100px;">
+                        <div class="progress-bar bg-success"
+                             style="width:{{ (r.paid/r.total*100)|int if r.total else 0 }}%"></div>
+                    </div>
+                    <small class="text-muted">{{ (r.paid/r.total*100)|int if r.total else 0 }}% ተከፍሏል</small>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+            <tfoot style="background:#f8f9fa;">
+                <tr>
+                    <td colspan="2"><strong>ጠቅላላ</strong></td>
+                    <td><strong>{{ "%.0f"|format(total_rev.val) }} ብር</strong></td>
+                    <td class="text-success"><strong>{{ "%.0f"|format(total_paid.val) }} ብር</strong></td>
+                    <td class="text-danger"><strong>{{ "%.0f"|format(total_rev.val - total_paid.val) }} ብር</strong></td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+        </div>
+        {% else %}
+        <p class="text-muted text-center py-3">በዚህ ወር ምዝገቦች አልተገኙም</p>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Attendance Summary -->
+<div class="card mb-4">
+    <div class="card-body">
+        <h6 class="fw-bold mb-3"><i class="bi bi-clock text-warning me-2"></i>{{ month }} - የሰራተኛ ሰዓት ማጠቃለያ</h6>
+        <div class="table-responsive">
+        <table class="table align-middle">
+            <thead style="background:#f8f9fa;">
+                <tr>
+                    <th>ስም</th>
+                    <th>ቦታ</th>
+                    <th>የሰሩ ቀናት</th>
+                    <th>ጠቅላላ ሰዓት</th>
+                    <th>አማካይ/ቀን</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for a in attendance_summary %}
+            <tr>
+                <td>
+                    <div style="width:32px;height:32px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:white;font-weight:700;margin-right:8px;">
+                        {{ a.name[0] }}
+                    </div>
+                    {{ a.name }}
+                </td>
+                <td class="text-muted">{{ a.position }}</td>
+                <td>{{ a.days_worked }} ቀን</td>
+                <td><strong>{{ "%.1f"|format(a.total_hours) }} ሰዓት</strong></td>
+                <td>
+                    {% if a.days_worked %}
+                    {{ "%.1f"|format(a.total_hours / a.days_worked) }} ሰዓት
+                    {% else %}-{% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center text-muted py-3">ምዝገቦች አልተገኙም</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+<!-- Payroll Summary -->
+<div class="card">
+    <div class="card-body">
+        <h6 class="fw-bold mb-3"><i class="bi bi-cash-coin text-success me-2"></i>{{ month }} - የደሞወዝ ማጠቃለያ</h6>
+        {% if payroll_summary %}
+        <div class="table-responsive">
+        <table class="table align-middle">
+            <thead style="background:#f8f9fa;">
+                <tr>
+                    <th>ስም</th>
+                    <th>መሰረታዊ</th>
+                    <th>ቦናስ</th>
+                    <th>ቅናሽ</th>
+                    <th>ጠቅላላ</th>
+                    <th>ሁኔታ</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% set pay_total = namespace(val=0) %}
+            {% for p in payroll_summary %}
+            {% set pay_total.val = pay_total.val + p.net_salary %}
+            <tr>
+                <td><strong>{{ p.name }}</strong></td>
+                <td>{{ "%.0f"|format(p.base_salary) }} ብር</td>
+                <td class="text-success">{{ "%.0f"|format(p.bonus) }} ብር</td>
+                <td class="text-danger">{{ "%.0f"|format(p.deductions) }} ብር</td>
+                <td><strong>{{ "%.0f"|format(p.net_salary) }} ብር</strong></td>
+                <td>
+                    {% if p.status == 'paid' %}
+                    <span class="badge bg-success">ተከፍሏል</span>
+                    {% else %}
+                    <span class="badge bg-warning text-dark">በጥበቃ</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+            <tfoot style="background:#e8f5e9;">
+                <tr>
+                    <td colspan="4"><strong>ጠቅላላ ደሞወዝ</strong></td>
+                    <td><strong style="font-size:16px; color:#2e7d32;">{{ "%.0f"|format(pay_total.val) }} ብር</strong></td>
+                    <td></td>
+                </tr>
+            </tfoot>
+        </table>
+        </div>
+        {% else %}
+        <p class="text-muted text-center py-3">ደሞወዝ አልተዘጋጀም</p>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block page_title %}{{ 'ሰራተኛ ያርምሙ' if employee else 'አዲስ ሰራተኛ' }}{% endblock %}
+{% block content %}
+
+<div class="row justify-content-center">
+<div class="col-md-7">
+    <div class="d-flex align-items-center gap-2 mb-4">
+        <a href="{{ url_for('employees') }}" class="btn btn-outline-secondary btn-sm">
+            <i class="bi bi-arrow-left"></i>
+        </a>
+        <div>
+            <div class="section-header">{{ 'ሰራተኛ ያርምሙ' if employee else 'አዲስ ሰራተኛ ያስምዝግቡ' }}</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body p-4">
+            <form method="POST">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">ስም <span class="text-danger">*</span></label>
+                        <input type="text" name="name" class="form-control" required
+                               value="{{ employee.name if employee else '' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">የስራ ቦታ <span class="text-danger">*</span></label>
+                        <input type="text" name="position" class="form-control" required
+                               value="{{ employee.position if employee else '' }}" placeholder="e.g. Manager, Designer...">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">ስልክ</label>
+                        <input type="text" name="phone" class="form-control"
+                               value="{{ employee.phone if employee else '' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">ኢሜይል</label>
+                        <input type="email" name="email" class="form-control"
+                               value="{{ employee.email if employee else '' }}">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">የደሞወዝ አይነት</label>
+                        <div class="d-flex gap-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="salary_type" value="fixed" id="fixed"
+                                       {{ 'checked' if not employee or employee.salary_type == 'fixed' else '' }}>
+                                <label class="form-check-label" for="fixed">ቋሚ ደሞወዝ (ወርሃዊ)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="salary_type" value="hourly" id="hourly"
+                                       {{ 'checked' if employee and employee.salary_type == 'hourly' else '' }}>
+                                <label class="form-check-label" for="hourly">በሰዓት</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" id="fixed_div">
+                        <label class="form-label fw-semibold">ወርሃዊ ደሞወዝ (ብር)</label>
+                        <input type="number" name="base_salary" class="form-control" min="0" step="0.01"
+                               value="{{ employee.base_salary if employee else '' }}">
+                    </div>
+                    <div class="col-md-6" id="hourly_div" style="display:none;">
+                        <label class="form-label fw-semibold">በሰዓት ዋጋ (ብር)</label>
+                        <input type="number" name="hourly_rate" class="form-control" min="0" step="0.01"
+                               value="{{ employee.hourly_rate if employee else '' }}">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">የቀጠሩበት ቀን</label>
+                        <input type="date" name="hire_date" class="form-control"
+                               value="{{ employee.hire_date if employee else '' }}">
+                    </div>
+                    {% if employee %}
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">ሁኔታ</label>
+                        <select name="status" class="form-select">
+                            <option value="active" {{ 'selected' if employee.status == 'active' }}>ንቁ</option>
+                            <option value="inactive" {{ 'selected' if employee.status == 'inactive' }}>ቆሟል</option>
+                        </select>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="mt-4 d-flex gap-2">
+                    <button type="submit" class="btn btn-primary px-4">
+                        <i class="bi bi-check-circle me-1"></i>
+                        {{ 'አርም' if employee else 'ምዝገባ' }}
+                    </button>
+                    <a href="{{ url_for('employees') }}" class="btn btn-outline-secondary">ሰርዝ</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const radios = document.querySelectorAll('[name=salary_type]');
+const fixedDiv = document.getElementById('fixed_div');
+const hourlyDiv = document.getElementById('hourly_div');
+function toggleSalary() {
+    const val = document.querySelector('[name=salary_type]:checked').value;
+    fixedDiv.style.display = val === 'fixed' ? '' : 'none';
+    hourlyDiv.style.display = val === 'hourly' ? '' : 'none';
+}
+radios.forEach(r => r.addEventListener('change', toggleSalary));
+toggleSalary();
+</script>
+{% endblock %}

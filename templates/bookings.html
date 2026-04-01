@@ -1,0 +1,273 @@
+{% extends 'base.html' %}
+{% block page_title %}ቦታ ምዝገባ{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <div class="section-header">Hub ቦታ ምዝገባ</div>
+        <div class="section-sub">Workspace • Meeting Room • Production Room</div>
+    </div>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addBookingModal">
+        <i class="bi bi-plus-circle me-1"></i> አዲስ ምዝገባ
+    </button>
+</div>
+
+<!-- Price Cards -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card" style="border-left: 4px solid #1565c0;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted" style="font-size:12px;">WORK SPACE</div>
+                        <div style="font-size:24px; font-weight:700; color:#1565c0;">200 ብር</div>
+                        <div class="text-muted" style="font-size:12px;">ለቀን / flat rate</div>
+                    </div>
+                    <div style="background:#e3f2fd; border-radius:12px; padding:14px;">
+                        <i class="bi bi-laptop" style="font-size:24px; color:#1565c0;"></i>
+                    </div>
+                </div>
+                <div class="mt-2 text-muted" style="font-size:12px;">
+                    ጠቅላላ: <strong style="color:#1565c0;">{{ "%.0f"|format(summary.workspace) }} ብር</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card" style="border-left: 4px solid #6a1b9a;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted" style="font-size:12px;">MEETING ROOM</div>
+                        <div style="font-size:24px; font-weight:700; color:#6a1b9a;">450 ብር</div>
+                        <div class="text-muted" style="font-size:12px;">ለሰዓት / per hour</div>
+                    </div>
+                    <div style="background:#f3e5f5; border-radius:12px; padding:14px;">
+                        <i class="bi bi-camera-video" style="font-size:24px; color:#6a1b9a;"></i>
+                    </div>
+                </div>
+                <div class="mt-2 text-muted" style="font-size:12px;">
+                    ጠቅላላ: <strong style="color:#6a1b9a;">{{ "%.0f"|format(summary.meeting_room) }} ብር</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card" style="border-left: 4px solid #2e7d32;">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted" style="font-size:12px;">PRODUCTION ROOM</div>
+                        <div style="font-size:24px; font-weight:700; color:#2e7d32;">600 ብር</div>
+                        <div class="text-muted" style="font-size:12px;">ለሰዓት / per hour</div>
+                    </div>
+                    <div style="background:#e8f5e9; border-radius:12px; padding:14px;">
+                        <i class="bi bi-mic" style="font-size:24px; color:#2e7d32;"></i>
+                    </div>
+                </div>
+                <div class="mt-2 text-muted" style="font-size:12px;">
+                    ጠቅላላ: <strong style="color:#2e7d32;">{{ "%.0f"|format(summary.production_room) }} ብር</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Filter -->
+<div class="d-flex gap-2 mb-3">
+    <a href="?status=all" class="btn btn-sm {{ 'btn-dark' if status_filter == 'all' else 'btn-outline-secondary' }}">ሁሉም</a>
+    <a href="?status=unpaid" class="btn btn-sm {{ 'btn-warning' if status_filter == 'unpaid' else 'btn-outline-warning' }}">ያልተከፈለ</a>
+    <a href="?status=paid" class="btn btn-sm {{ 'btn-success' if status_filter == 'paid' else 'btn-outline-success' }}">የተከፈለ</a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead style="background:#f8f9fa;">
+                <tr>
+                    <th class="ps-3">#</th>
+                    <th>ደንበኛ</th>
+                    <th>ሰርቪስ</th>
+                    <th>ቀን</th>
+                    <th>ሰዓት</th>
+                    <th>ሰዓታት</th>
+                    <th>ዋጋ</th>
+                    <th>ጠቅላላ</th>
+                    <th>ሁኔታ</th>
+                    <th>እርምጃ</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for b in bookings %}
+            <tr>
+                <td class="ps-3 text-muted">{{ b.id }}</td>
+                <td><strong>{{ b.client_name }}</strong></td>
+                <td>
+                    {% if b.service_type == 'workspace' %}
+                    <span class="badge-service badge-workspace"><i class="bi bi-laptop me-1"></i>Work Space</span>
+                    {% elif b.service_type == 'meeting_room' %}
+                    <span class="badge-service badge-meeting"><i class="bi bi-camera-video me-1"></i>Meeting Room</span>
+                    {% else %}
+                    <span class="badge-service badge-production"><i class="bi bi-mic me-1"></i>Production Room</span>
+                    {% endif %}
+                </td>
+                <td>{{ b.booking_date }}</td>
+                <td>
+                    {% if b.start_time %}{{ b.start_time }}{% if b.end_time %} - {{ b.end_time }}{% endif %}
+                    {% else %}-{% endif %}
+                </td>
+                <td>
+                    {% if b.service_type == 'workspace' %}
+                    1 ቀን
+                    {% else %}
+                    {{ "%.1f"|format(b.hours) }} ሰዓት
+                    {% endif %}
+                </td>
+                <td>{{ "%.0f"|format(b.unit_price) }} ብር</td>
+                <td><strong>{{ "%.0f"|format(b.total_amount) }} ብር</strong></td>
+                <td>
+                    {% if b.payment_status == 'paid' %}
+                    <span class="badge bg-success">ተከፍሏል</span>
+                    {% else %}
+                    <span class="badge bg-warning text-dark">ያልተከፈለ</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if b.payment_status == 'unpaid' %}
+                    <form method="POST" action="{{ url_for('mark_paid', id=b.id) }}" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-outline-success btn-action" title="ተከፍሏል">
+                            <i class="bi bi-check-circle"></i>
+                        </button>
+                    </form>
+                    {% endif %}
+                    <form method="POST" action="{{ url_for('delete_booking', id=b.id) }}" style="display:inline;"
+                          onsubmit="return confirm('ይሄን ምዝገባ ይሰርዙ?')">
+                        <button type="submit" class="btn btn-sm btn-outline-danger btn-action">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="10" class="text-center text-muted py-4">
+                    <i class="bi bi-calendar-x" style="font-size:24px;"></i><br>
+                    ምዝገቦች አልተገኙም
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add Booking Modal -->
+<div class="modal fade" id="addBookingModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-calendar-plus me-2"></i>አዲስ ቦታ ምዝገባ</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('add_booking') }}">
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">የደንበኛ ስም <span class="text-danger">*</span></label>
+                            <input type="text" name="client_name" class="form-control" required placeholder="ስም ያስገቡ">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">ሰርቪስ አይነት <span class="text-danger">*</span></label>
+                            <select name="service_type" class="form-select" required id="serviceSelect" onchange="updatePrice()">
+                                <option value="">ሰርቪስ ይምረጡ...</option>
+                                <option value="workspace">Work Space - 200 ብር/ቀን</option>
+                                <option value="meeting_room">Meeting Room - 450 ብር/ሰዓት</option>
+                                <option value="production_room">Production Room - 600 ብር/ሰዓት</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">ቀን <span class="text-danger">*</span></label>
+                            <input type="date" name="booking_date" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">የጀመሩበት ሰዓት</label>
+                            <input type="time" name="start_time" class="form-control" id="startTime" onchange="calcHours()">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">የጨረሱበት ሰዓት</label>
+                            <input type="time" name="end_time" class="form-control" id="endTime" onchange="calcHours()">
+                        </div>
+                        <div class="col-md-4" id="hoursDiv">
+                            <label class="form-label fw-semibold">ሰዓታት</label>
+                            <input type="number" name="hours" class="form-control" id="hoursInput" min="0.5" step="0.5" value="1">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">ዋጋ (ብር)</label>
+                            <input type="text" class="form-control" id="priceDisplay" readonly style="background:#f8f9fa;">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label fw-semibold">ጠቅላላ (ብር)</label>
+                            <input type="text" class="form-control" id="totalDisplay" readonly style="background:#e8f5e9; font-weight:700; color:#2e7d32;">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">ማስታወሻ</label>
+                            <input type="text" name="notes" class="form-control" placeholder="ተጨማሪ መረጃ...">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ሰርዝ</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle me-1"></i>ምዝገባ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+const prices = { workspace: 200, meeting_room: 450, production_room: 600 };
+
+function updatePrice() {
+    const service = document.getElementById('serviceSelect').value;
+    const price = prices[service] || 0;
+    document.getElementById('priceDisplay').value = price ? price + ' ብር' : '';
+    document.getElementById('hoursDiv').style.display = service === 'workspace' ? 'none' : '';
+    calcTotal();
+}
+
+function calcHours() {
+    const s = document.getElementById('startTime').value;
+    const e = document.getElementById('endTime').value;
+    if (s && e) {
+        const [sh, sm] = s.split(':').map(Number);
+        const [eh, em] = e.split(':').map(Number);
+        const hours = ((eh * 60 + em) - (sh * 60 + sm)) / 60;
+        if (hours > 0) {
+            document.getElementById('hoursInput').value = hours.toFixed(1);
+            calcTotal();
+        }
+    }
+}
+
+function calcTotal() {
+    const service = document.getElementById('serviceSelect').value;
+    const price = prices[service] || 0;
+    let total = 0;
+    if (service === 'workspace') {
+        total = 200;
+    } else {
+        const hours = parseFloat(document.getElementById('hoursInput').value) || 0;
+        total = price * hours;
+    }
+    document.getElementById('totalDisplay').value = total ? total.toFixed(0) + ' ብር' : '';
+}
+
+document.getElementById('hoursInput').addEventListener('input', calcTotal);
+</script>
+{% endblock %}

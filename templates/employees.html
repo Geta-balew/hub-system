@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block page_title %}ሰራተኞች{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <div class="section-header">ሰራተኞች</div>
+        <div class="section-sub">ሁሉም ሰራተኞች ዝርዝር</div>
+    </div>
+    <a href="{{ url_for('add_employee') }}" class="btn btn-primary">
+        <i class="bi bi-person-plus me-1"></i> አዲስ ሰራተኛ
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead style="background:#f8f9fa;">
+                <tr>
+                    <th class="ps-3">#</th>
+                    <th>ስም</th>
+                    <th>የስራ ቦታ</th>
+                    <th>ስልክ</th>
+                    <th>ደሞወዝ አይነት</th>
+                    <th>ደሞወዝ</th>
+                    <th>የቀጠሩበት ቀን</th>
+                    <th>ሁኔታ</th>
+                    <th>እርምጃ</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for emp in employees %}
+            <tr>
+                <td class="ps-3 text-muted">{{ emp.id }}</td>
+                <td>
+                    <div class="d-flex align-items-center gap-2">
+                        <div style="width:38px;height:38px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px;">
+                            {{ emp.name[0] }}
+                        </div>
+                        <div>
+                            <strong>{{ emp.name }}</strong>
+                        </div>
+                    </div>
+                </td>
+                <td>{{ emp.position }}</td>
+                <td>{{ emp.phone or '-' }}</td>
+                <td>
+                    {% if emp.salary_type == 'fixed' %}
+                    <span class="badge bg-primary bg-opacity-10 text-primary">ቋሚ</span>
+                    {% else %}
+                    <span class="badge bg-warning bg-opacity-10 text-warning">በሰዓት</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if emp.salary_type == 'fixed' %}
+                    {{ "%.0f"|format(emp.base_salary) }} ብር/ወር
+                    {% else %}
+                    {{ "%.0f"|format(emp.hourly_rate) }} ብር/ሰዓት
+                    {% endif %}
+                </td>
+                <td>{{ emp.hire_date }}</td>
+                <td>
+                    {% if emp.status == 'active' %}
+                    <span class="badge bg-success">ንቁ</span>
+                    {% else %}
+                    <span class="badge bg-secondary">ቆሟል</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{{ url_for('edit_employee', id=emp.id) }}" class="btn btn-sm btn-outline-primary btn-action">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+                    <form method="POST" action="{{ url_for('delete_employee', id=emp.id) }}" style="display:inline;"
+                          onsubmit="return confirm('{{ emp.name }}ን ማሰናበት ይፈልጋሉ?')">
+                        <button type="submit" class="btn btn-sm btn-outline-danger btn-action">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="9" class="text-center text-muted py-4">ሰራተኞች አልተመዘገቡም</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

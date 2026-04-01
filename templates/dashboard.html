@@ -1,0 +1,164 @@
+{% extends 'base.html' %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card" style="background: linear-gradient(135deg,#667eea,#764ba2);">
+            <div class="card-body text-white p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div style="font-size:13px; opacity:.8;">ሰራተኞች</div>
+                        <div style="font-size:32px; font-weight:700;">{{ total_employees }}</div>
+                        <div style="font-size:12px; opacity:.7;">ንቁ ሰራተኞች</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,.2); border-radius:12px; padding:12px;">
+                        <i class="bi bi-people" style="font-size:24px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card" style="background: linear-gradient(135deg,#11998e,#38ef7d);">
+            <div class="card-body text-white p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div style="font-size:13px; opacity:.8;">ዛሬ የተቀረቡ</div>
+                        <div style="font-size:32px; font-weight:700;">{{ present_today }}</div>
+                        <div style="font-size:12px; opacity:.7;">{{ today }}</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,.2); border-radius:12px; padding:12px;">
+                        <i class="bi bi-check-circle" style="font-size:24px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card" style="background: linear-gradient(135deg,#f093fb,#f5576c);">
+            <div class="card-body text-white p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div style="font-size:13px; opacity:.8;">የዚህ ወር ገቢ</div>
+                        <div style="font-size:28px; font-weight:700;">{{ "%.0f"|format(revenue) }} ብር</div>
+                        <div style="font-size:12px; opacity:.7;">የተከፈለ</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,.2); border-radius:12px; padding:12px;">
+                        <i class="bi bi-cash" style="font-size:24px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card" style="background: linear-gradient(135deg,#4facfe,#00f2fe);">
+            <div class="card-body text-white p-4">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div style="font-size:13px; opacity:.8;">ያልተከፈለ</div>
+                        <div style="font-size:28px; font-weight:700;">{{ "%.0f"|format(unpaid) }} ብር</div>
+                        <div style="font-size:12px; opacity:.7;">በዕዳ ላይ</div>
+                    </div>
+                    <div style="background:rgba(255,255,255,.2); border-radius:12px; padding:12px;">
+                        <i class="bi bi-exclamation-circle" style="font-size:24px;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3"><i class="bi bi-clock-history me-2 text-primary"></i>የቅርብ ጊዜ ምዝገቦች</h6>
+                {% if recent_bookings %}
+                <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead style="background:#f8f9fa;">
+                        <tr>
+                            <th>ደንበኛ</th>
+                            <th>ሰርቪስ</th>
+                            <th>ቀን</th>
+                            <th>መጠን</th>
+                            <th>ሁኔታ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for b in recent_bookings %}
+                    <tr>
+                        <td><strong>{{ b.client_name }}</strong></td>
+                        <td>
+                            {% if b.service_type == 'workspace' %}
+                            <span class="badge-service badge-workspace">Work Space</span>
+                            {% elif b.service_type == 'meeting_room' %}
+                            <span class="badge-service badge-meeting">Meeting Room</span>
+                            {% else %}
+                            <span class="badge-service badge-production">Production Room</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ b.booking_date }}</td>
+                        <td><strong>{{ "%.0f"|format(b.total_amount) }} ብር</strong></td>
+                        <td>
+                            {% if b.payment_status == 'paid' %}
+                            <span class="badge bg-success">ተከፍሏል</span>
+                            {% else %}
+                            <span class="badge bg-warning text-dark">ያልተከፈለ</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center py-3">ምዝገቦች የሉም</p>
+                {% endif %}
+                <a href="{{ url_for('bookings') }}" class="btn btn-sm btn-outline-primary">ሁሉም ምዝገቦች &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card mb-3">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3"><i class="bi bi-cash-coin me-2 text-success"></i>ደሞወዝ</h6>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted">የዚህ ወር ጠቅላላ</span>
+                    <strong style="font-size:18px; color:#2e7d32;">{{ "%.0f"|format(payroll_total) }} ብር</strong>
+                </div>
+                <a href="{{ url_for('payroll') }}" class="btn btn-sm btn-outline-success mt-2 w-100">ዝርዝር ይመልከቱ</a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3"><i class="bi bi-grid me-2 text-info"></i>የሰርቪስ ዋጋ</h6>
+                <div class="mb-2 p-2 rounded" style="background:#e3f2fd;">
+                    <div class="d-flex justify-content-between">
+                        <span><i class="bi bi-laptop me-1"></i>Work Space</span>
+                        <span class="price-tag">200 ብር/ቀን</span>
+                    </div>
+                </div>
+                <div class="mb-2 p-2 rounded" style="background:#f3e5f5;">
+                    <div class="d-flex justify-content-between">
+                        <span><i class="bi bi-camera-video me-1"></i>Meeting Room</span>
+                        <span class="price-tag">450 ብር/ሰዓት</span>
+                    </div>
+                </div>
+                <div class="p-2 rounded" style="background:#e8f5e9;">
+                    <div class="d-flex justify-content-between">
+                        <span><i class="bi bi-mic me-1"></i>Production Room</span>
+                        <span class="price-tag">600 ብር/ሰዓት</span>
+                    </div>
+                </div>
+                <a href="{{ url_for('bookings') }}" class="btn btn-sm btn-primary mt-3 w-100">
+                    <i class="bi bi-plus-circle me-1"></i>አዲስ ምዝገባ
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
