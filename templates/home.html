@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethio Computer School Hub — Work Space | Meeting Room | Production Room</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root { --navy:#0d1b2e; --navy2:#162033; --navy3:#1a2744; --gold:#f5a623; --gold2:#ffb800; }
+        * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+        body { background:var(--navy); color:#fff; font-family:'Segoe UI',sans-serif; }
+
+        /* NAV */
+        nav { background:rgba(13,27,46,0.95); backdrop-filter:blur(10px);
+            padding:14px 0; position:sticky; top:0; z-index:999;
+            border-bottom:1px solid rgba(255,255,255,0.06); }
+        .nav-inner { max-width:1100px; margin:0 auto; padding:0 20px;
+            display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+        .logo { display:flex; align-items:center; gap:10px; text-decoration:none; }
+        .logo-icon { width:40px; height:40px; background:var(--gold); border-radius:10px;
+            display:flex; align-items:center; justify-content:center;
+            font-size:20px; font-weight:900; color:var(--navy); }
+        .logo-text { font-size:17px; font-weight:700; color:#fff; }
+        .logo-text span { color:var(--gold); }
+        .nav-links { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+        .nav-links a { color:rgba(255,255,255,0.7); text-decoration:none; font-size:14px; transition:color 0.2s; }
+        .nav-links a:hover { color:var(--gold); }
+        .btn-book { background:var(--gold); color:var(--navy); border:none;
+            padding:9px 22px; border-radius:25px; font-weight:700; font-size:14px;
+            text-decoration:none; transition:all 0.2s; }
+        .btn-book:hover { background:var(--gold2); color:var(--navy); transform:translateY(-1px); }
+
+        /* HERO */
+        .hero { position:relative; min-height:92vh; display:flex; align-items:center;
+            background:linear-gradient(135deg,var(--navy) 0%,var(--navy3) 100%); overflow:hidden; }
+        .hero-bg { position:absolute; inset:0; background:url('/static/images/workspace1.jpg') center/cover;
+            opacity:0.18; }
+        .hero-overlay { position:absolute; inset:0;
+            background:linear-gradient(135deg,rgba(13,27,46,0.95) 40%,rgba(13,27,46,0.6)); }
+        .hero-content { position:relative; max-width:1100px; margin:0 auto;
+            padding:80px 20px 60px; }
+        .hero-badge { background:rgba(245,166,35,0.15); border:1px solid rgba(245,166,35,0.3);
+            color:var(--gold); padding:6px 18px; border-radius:20px;
+            font-size:13px; font-weight:600; display:inline-block; margin-bottom:20px; }
+        .hero h1 { font-size:52px; font-weight:900; line-height:1.15; margin-bottom:16px; }
+        .hero h1 span { color:var(--gold); }
+        .hero p { color:rgba(255,255,255,0.6); font-size:18px; max-width:560px; margin-bottom:32px; line-height:1.7; }
+        .hero-btns { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:50px; }
+        .btn-primary-gold { background:linear-gradient(135deg,var(--gold),var(--gold2));
+            color:var(--navy); padding:14px 34px; border-radius:50px;
+            font-weight:800; font-size:16px; text-decoration:none; border:none;
+            transition:all 0.2s; display:inline-flex; align-items:center; gap:8px; }
+        .btn-primary-gold:hover { transform:translateY(-2px); box-shadow:0 10px 30px rgba(245,166,35,0.3); color:var(--navy); }
+        .btn-outline-white { border:2px solid rgba(255,255,255,0.3); color:#fff;
+            padding:13px 30px; border-radius:50px; font-weight:700; font-size:15px;
+            text-decoration:none; transition:all 0.2s; display:inline-flex; align-items:center; gap:8px; }
+        .btn-outline-white:hover { border-color:var(--gold); color:var(--gold); }
+        .hero-stats { display:flex; gap:40px; flex-wrap:wrap; }
+        .stat { }
+        .stat .num { font-size:32px; font-weight:800; color:var(--gold); }
+        .stat .lbl { font-size:12px; color:rgba(255,255,255,0.4); }
+
+        /* SECTION COMMON */
+        .section { padding:80px 20px; }
+        .section-inner { max-width:1100px; margin:0 auto; }
+        .section-title { text-align:center; margin-bottom:50px; }
+        .section-title .tag { color:var(--gold); font-size:13px; font-weight:700;
+            text-transform:uppercase; letter-spacing:2px; display:block; margin-bottom:10px; }
+        .section-title h2 { font-size:36px; font-weight:800; margin-bottom:12px; }
+        .section-title h2 span { color:var(--gold); }
+        .section-title p { color:rgba(255,255,255,0.5); font-size:16px; max-width:550px; margin:0 auto; }
+
+        /* SERVICES */
+        .service-card { background:var(--navy2); border:1px solid rgba(255,255,255,0.06);
+            border-radius:20px; overflow:hidden; transition:all 0.3s; }
+        .service-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,0.4);
+            border-color:rgba(245,166,35,0.3); }
+        .service-img { height:220px; object-fit:cover; width:100%; }
+        .service-img-placeholder { height:220px; display:flex; align-items:center; justify-content:center;
+            font-size:60px; }
+        .service-body { padding:24px; }
+        .service-body h4 { font-size:20px; font-weight:700; margin-bottom:8px; }
+        .service-body p { color:rgba(255,255,255,0.5); font-size:14px; line-height:1.7; margin-bottom:16px; }
+        .price-badges { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px; }
+        .price-badge { background:rgba(245,166,35,0.1); border:1px solid rgba(245,166,35,0.2);
+            color:var(--gold); padding:4px 12px; border-radius:20px; font-size:12px; font-weight:700; }
+        .features-list { list-style:none; margin-bottom:20px; }
+        .features-list li { font-size:13px; color:rgba(255,255,255,0.6);
+            display:flex; align-items:center; gap:7px; margin-bottom:6px; }
+        .features-list li i { color:var(--gold); }
+
+        /* GALLERY */
+        .gallery-grid { display:grid;
+            grid-template-columns:repeat(3,1fr); gap:12px; }
+        .gallery-item { border-radius:14px; overflow:hidden;
+            aspect-ratio:4/3; cursor:pointer; position:relative; }
+        .gallery-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; }
+        .gallery-item:hover img { transform:scale(1.06); }
+        .gallery-item .overlay { position:absolute; inset:0; background:rgba(245,166,35,0.15);
+            opacity:0; transition:opacity 0.3s; display:flex; align-items:center; justify-content:center; }
+        .gallery-item:hover .overlay { opacity:1; }
+        .gallery-item.tall { grid-row:span 2; }
+
+        /* ABOUT */
+        .about-section { background:var(--navy2); }
+        .about-img { border-radius:20px; overflow:hidden; }
+        .about-img img { width:100%; height:400px; object-fit:cover; }
+        .about-content { padding:20px 0; }
+        .about-content h2 { font-size:34px; font-weight:800; margin-bottom:16px; }
+        .about-content p { color:rgba(255,255,255,0.6); font-size:15px; line-height:1.8; margin-bottom:16px; }
+        .about-feature { display:flex; align-items:flex-start; gap:14px; margin-bottom:20px; }
+        .about-icon { width:46px; height:46px; background:rgba(245,166,35,0.1);
+            border-radius:12px; display:flex; align-items:center; justify-content:center;
+            font-size:20px; color:var(--gold); flex-shrink:0; }
+
+        /* TESTIMONIALS */
+        .testimonial-card { background:var(--navy2); border:1px solid rgba(255,255,255,0.06);
+            border-radius:18px; padding:28px; height:100%; }
+        .stars { color:var(--gold); font-size:16px; margin-bottom:14px; }
+        .testimonial-card p { color:rgba(255,255,255,0.7); font-size:14px; line-height:1.7;
+            font-style:italic; margin-bottom:18px; }
+        .testimonial-author { display:flex; align-items:center; gap:12px; }
+        .author-avatar { width:44px; height:44px; background:linear-gradient(135deg,var(--gold),var(--gold2));
+            border-radius:50%; display:flex; align-items:center; justify-content:center;
+            font-size:18px; font-weight:800; color:var(--navy); }
+        .author-name { font-weight:700; font-size:14px; }
+        .author-role { font-size:12px; color:rgba(255,255,255,0.4); }
+
+        /* PRICING */
+        .pricing-card { background:var(--navy2); border:1px solid rgba(255,255,255,0.06);
+            border-radius:20px; padding:28px; transition:all 0.3s; }
+        .pricing-card.featured { border-color:var(--gold);
+            background:linear-gradient(135deg,rgba(245,166,35,0.08),var(--navy2));
+            position:relative; }
+        .popular-badge { position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+            background:var(--gold); color:var(--navy); padding:4px 20px;
+            border-radius:20px; font-size:12px; font-weight:800; white-space:nowrap; }
+        .pricing-card:hover { transform:translateY(-4px); box-shadow:0 15px 40px rgba(0,0,0,0.3); }
+        .price-main { font-size:38px; font-weight:900; color:var(--gold); }
+        .price-unit { font-size:14px; color:rgba(255,255,255,0.4); }
+        .pricing-features { list-style:none; margin:18px 0; }
+        .pricing-features li { font-size:13px; color:rgba(255,255,255,0.6);
+            padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.05);
+            display:flex; align-items:center; gap:8px; }
+        .pricing-features li i { color:var(--gold); }
+
+        /* CONTACT */
+        .contact-section { background:var(--navy2); }
+        .contact-item { display:flex; align-items:center; gap:16px; margin-bottom:24px; }
+        .contact-icon { width:50px; height:50px; background:rgba(245,166,35,0.1);
+            border-radius:14px; display:flex; align-items:center; justify-content:center;
+            font-size:22px; color:var(--gold); flex-shrink:0; }
+
+        /* FOOTER */
+        footer { background:#0a1422; border-top:1px solid rgba(255,255,255,0.06);
+            padding:40px 20px; }
+        .footer-inner { max-width:1100px; margin:0 auto; }
+
+        /* FLOAT BUTTONS */
+        .float-btns { position:fixed; right:20px; bottom:30px;
+            display:flex; flex-direction:column; gap:10px; z-index:999; }
+        .float-btn { display:flex; align-items:center; gap:8px;
+            padding:11px 18px; border-radius:30px; font-size:13px; font-weight:700;
+            text-decoration:none; color:#fff; box-shadow:0 4px 15px rgba(0,0,0,0.3);
+            transition:transform 0.2s; }
+        .float-btn:hover { transform:translateX(-3px); color:#fff; }
+        .float-btn.telegram { background:#229ED9; }
+        .float-btn.whatsapp { background:#25D366; }
+
+        @media (max-width:768px) {
+            .hero h1 { font-size:32px; }
+            .gallery-grid { grid-template-columns:repeat(2,1fr); }
+            .gallery-item.tall { grid-row:span 1; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+    <div class="nav-inner">
+        <a href="{{ url_for('home') }}" class="logo">
+            <div class="logo-icon">E</div>
+            <div class="logo-text"><span>Ethio</span> Computer School</div>
+        </a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#testimonials">Testimonials</a>
+            <a href="#contact">Contact</a>
+            <a href="{{ url_for('public_book') }}" class="btn-book">ቦታ ይያዙ</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content w-100">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <div class="hero-badge"><i class="bi bi-stars me-1"></i>Addis Ababa #1 Co-working Space</div>
+                <h1>ለሥራዎ የሚሆን<br><span>ምርጥ ቦታ</span><br>አግኝ</h1>
+                <p>Work Space፣ Meeting Room፣ Production Room — ሁሉም በአንድ ቦታ። ፈጣን WiFi፣ ምቹ ሁኔታ፣ ፕሮፌሽናል አካባቢ።</p>
+                <div class="hero-btns">
+                    <a href="{{ url_for('public_book') }}" class="btn-primary-gold">
+                        <i class="bi bi-calendar-check"></i> ቦታ ይያዙ
+                    </a>
+                    <a href="#services" class="btn-outline-white">
+                        <i class="bi bi-play-circle"></i> ሰርቪሶቻችን
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><div class="num">200+</div><div class="lbl">ደስተኛ ደንበኞች</div></div>
+                    <div class="stat"><div class="num">3</div><div class="lbl">ዓይነት ቦታዎች</div></div>
+                    <div class="stat"><div class="num">24/7</div><div class="lbl">ዝግጁ</div></div>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:20px;">
+                    <img src="/static/images/workspace1.jpg" alt="Workspace"
+                         style="border-radius:16px; height:200px; object-fit:cover; width:100%;"
+                         onerror="this.style.display='none'">
+                    <img src="/static/images/production1.jpg" alt="Production"
+                         style="border-radius:16px; height:200px; object-fit:cover; width:100%; margin-top:24px;"
+                         onerror="this.style.display='none'">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+    <div class="section-inner">
+        <div class="section-title">
+            <span class="tag">Our Services</span>
+            <h2>የ<span>Hub</span> ሰርቪሶቻችን</h2>
+            <p>ለሥራዎ፣ ለስብሰባዎ፣ ለፈጠራዎ — ሁሉም ዓይነት ቦታ አለ</p>
+        </div>
+        <div class="row g-4">
+            <!-- Workspace -->
+            <div class="col-lg-4">
+                <div class="service-card">
+                    <img src="/static/images/workspace1.jpg" alt="Work Space" class="service-img"
+                         onerror="this.outerHTML='<div class=\'service-img-placeholder\' style=\'background:rgba(21,101,192,0.1);\'>💻</div>'">
+                    <div class="service-body">
+                        <h4>Work Space</h4>
+                        <p>ፀጥ ባለ፣ ፈጠራ ለሚፈጥር ሥራ የሚሆን ምቹ desk። ፈጣን WiFi፣ ምቹ ወንበር።</p>
+                        <div class="price-badges">
+                            <span class="price-badge">50 ብር/ሰዓት</span>
+                            <span class="price-badge">200 ብር/ቀን</span>
+                            <span class="price-badge">1,250 ብር/ሳምንት</span>
+                            <span class="price-badge">4,800 ብር/ወር</span>
+                        </div>
+                        <ul class="features-list">
+                            <li><i class="bi bi-check-circle-fill"></i> ፈጣን WiFi ኢንተርኔት</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 24/7 ኤሌክትሪክ</li>
+                            <li><i class="bi bi-check-circle-fill"></i> ቡና / ሻይ ነፃ</li>
+                            <li><i class="bi bi-check-circle-fill"></i> ሎከር ለሻንጣ</li>
+                        </ul>
+                        <a href="{{ url_for('public_book') }}?service=workspace_daily" class="btn-primary-gold" style="font-size:14px; padding:10px 20px;">ይያዙ</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Meeting Room -->
+            <div class="col-lg-4">
+                <div class="service-card">
+                    <img src="/static/images/meeting1.jpg" alt="Meeting Room" class="service-img"
+                         onerror="this.outerHTML='<div class=\'service-img-placeholder\' style=\'background:rgba(106,27,154,0.1);\'>📋</div>'">
+                    <div class="service-body">
+                        <h4>Meeting Room</h4>
+                        <p>ለቡድን ስብሰባ፣ ፕሬዘንቴሽን፣ ቃለ-መጠይቅ — ፕሮፌሽናል ክፍል።</p>
+                        <div class="price-badges">
+                            <span class="price-badge">450 ብር/ሰዓት</span>
+                        </div>
+                        <ul class="features-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Whiteboard</li>
+                            <li><i class="bi bi-check-circle-fill"></i> ቪዲዮ ኮንፈረንስ ዝግጁ</li>
+                            <li><i class="bi bi-check-circle-fill"></i> እስከ 10 ሰዎች</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Projector / Smart TV</li>
+                        </ul>
+                        <a href="{{ url_for('public_book') }}?service=meeting_room" class="btn-primary-gold" style="font-size:14px; padding:10px 20px;">ይያዙ</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Production Room -->
+            <div class="col-lg-4">
+                <div class="service-card">
+                    <img src="/static/images/production1.jpg" alt="Production Room" class="service-img"
+                         onerror="this.outerHTML='<div class=\'service-img-placeholder\' style=\'background:rgba(103,0,255,0.1);\'>🎙️</div>'">
+                    <div class="service-body">
+                        <h4>Production Room</h4>
+                        <p>ቪዲዮ ቀረጻ፣ ፖድካስት፣ ሙዚቃ፣ ኮንቴንት — ፕሮፌሽናል ስቱዲዮ።</p>
+                        <div class="price-badges">
+                            <span class="price-badge">600 ብር/ሰዓት</span>
+                        </div>
+                        <ul class="features-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Soundproof ክፍል</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Professional Mic + Camera</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Ring Light + LED Panels</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Focusrite Audio Interface</li>
+                        </ul>
+                        <a href="{{ url_for('public_book') }}?service=production_room" class="btn-primary-gold" style="font-size:14px; padding:10px 20px;">ይያዙ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" style="background:var(--navy2); padding-top:60px; padding-bottom:60px;" id="gallery">
+    <div class="section-inner">
+        <div class="section-title">
+            <span class="tag">Gallery</span>
+            <h2>የ<span>Hub</span> ምስሎች</h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item tall">
+                <img src="/static/images/workspace2.jpg" alt="Workspace" onerror="this.parentElement.style.background='#162033'">
+                <div class="overlay"><i class="bi bi-zoom-in" style="font-size:30px; color:var(--gold);"></i></div>
+            </div>
+            <div class="gallery-item">
+                <img src="/static/images/workspace3.jpg" alt="Workspace" onerror="this.parentElement.style.background='#1a2744'">
+                <div class="overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="/static/images/meeting2.jpg" alt="Meeting Room" onerror="this.parentElement.style.background='#162033'">
+                <div class="overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="/static/images/production2.jpg" alt="Production Room" onerror="this.parentElement.style.background='#1a2744'">
+                <div class="overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="/static/images/production3.jpg" alt="Production Room" onerror="this.parentElement.style.background='#162033'">
+                <div class="overlay"></div>
+            </div>
+            <div class="gallery-item">
+                <img src="/static/images/workspace4.jpg" alt="Workspace" onerror="this.parentElement.style.background='#1a2744'">
+                <div class="overlay"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+    <div class="section-inner">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-5">
+                <div class="about-img">
+                    <img src="/static/images/workspace1.jpg" alt="About"
+                         onerror="this.style.display='none'; this.parentElement.style.background='var(--navy3)'; this.parentElement.style.height='400px'; this.parentElement.style.borderRadius='20px'">
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="about-content">
+                    <span class="tag" style="color:var(--gold); font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:2px; display:block; margin-bottom:10px;">About Us</span>
+                    <h2>ስለ <span style="color:var(--gold);">Ethio Computer School Hub</span></h2>
+                    <p>Ethio Computer School Hub አዲስ አበባ ውስጥ ላሉ Freelancers፣ Startups፣ Content Creators እና ቡድኖች ምርጥ የሥራ ቦታ ለማቅረብ ተቋቁሟል።</p>
+                    <p>ዘመናዊ ዲዛይን፣ ፈጣን ኢንተርኔት እና ፕሮፌሽናል አካባቢ ያለው ቦታ ነው። ከ Work Space እስከ Production Studio — ሁሉም ፍላጎቶን ያሟላልና።</p>
+                    <div class="about-feature">
+                        <div class="about-icon"><i class="bi bi-wifi"></i></div>
+                        <div>
+                            <div style="font-weight:700; margin-bottom:4px;">ፈጣን Fiber ኢንተርኔት</div>
+                            <div style="color:rgba(255,255,255,0.5); font-size:13px;">ያለ ማቋረጥ ስራዎን ይስሩ</div>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-icon"><i class="bi bi-shield-check"></i></div>
+                        <div>
+                            <div style="font-weight:700; margin-bottom:4px;">ደህንነቱ የተጠበቀ</div>
+                            <div style="color:rgba(255,255,255,0.5); font-size:13px;">24/7 Security እና CCTV</div>
+                        </div>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-icon"><i class="bi bi-people"></i></div>
+                        <div>
+                            <div style="font-weight:700; margin-bottom:4px;">Community</div>
+                            <div style="color:rgba(255,255,255,0.5); font-size:13px;">ከሌሎች ፈጠራዊ ሰዎች ጋር ትገናኛለህ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+    <div class="section-inner">
+        <div class="section-title">
+            <span class="tag">Pricing</span>
+            <h2>የ<span>Work Space</span> ፓኬጆች</h2>
+            <p>ለሁሉም ፍላጎት — ሰዓታዊ፣ ዕለታዊ፣ ሳምንታዊ፣ ወርሃዊ</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="pricing-card">
+                    <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:8px;">ሰዓታዊ</div>
+                    <div class="price-main">50 <span style="font-size:18px;">ብር</span></div>
+                    <div class="price-unit">/ ሰዓት</div>
+                    <ul class="pricing-features mt-3">
+                        <li><i class="bi bi-check-circle-fill"></i> Clean Desk</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Comfortable Chair</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Fast WiFi</li>
+                    </ul>
+                    <a href="{{ url_for('public_book') }}" class="btn-outline-white" style="font-size:13px; padding:9px 20px; width:100%; justify-content:center;">ይያዙ</a>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="pricing-card featured">
+                    <div class="popular-badge">ምርጥ ምርጫ</div>
+                    <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:8px;">ዕለታዊ</div>
+                    <div class="price-main">200 <span style="font-size:18px;">ብር</span></div>
+                    <div class="price-unit">/ ቀን</div>
+                    <ul class="pricing-features mt-3">
+                        <li><i class="bi bi-check-circle-fill"></i> Clean Desk</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Comfortable Chair</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Fast WiFi</li>
+                    </ul>
+                    <a href="{{ url_for('public_book') }}" class="btn-primary-gold" style="font-size:13px; padding:9px 20px; width:100%; justify-content:center;">ይያዙ</a>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="pricing-card">
+                    <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:8px;">ሳምንታዊ</div>
+                    <div class="price-main">1,250 <span style="font-size:18px;">ብር</span></div>
+                    <div class="price-unit">/ ሳምንት</div>
+                    <ul class="pricing-features mt-3">
+                        <li><i class="bi bi-check-circle-fill"></i> Clean Desk + Chair + WiFi</li>
+                        <li><i class="bi bi-check-circle-fill"></i> 2hr Meeting Room</li>
+                        <li><i class="bi bi-check-circle-fill"></i> 11% ቅናሽ</li>
+                    </ul>
+                    <a href="{{ url_for('public_book') }}" class="btn-outline-white" style="font-size:13px; padding:9px 20px; width:100%; justify-content:center;">ይያዙ</a>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="pricing-card">
+                    <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:8px;">ወርሃዊ</div>
+                    <div class="price-main">4,800 <span style="font-size:18px;">ብር</span></div>
+                    <div class="price-unit">/ ወር</div>
+                    <ul class="pricing-features mt-3">
+                        <li><i class="bi bi-check-circle-fill"></i> Desk + Chair + WiFi</li>
+                        <li><i class="bi bi-check-circle-fill"></i> 5hr Meeting Room</li>
+                        <li><i class="bi bi-check-circle-fill"></i> 2 Guest Pass</li>
+                        <li><i class="bi bi-check-circle-fill"></i> ኩባንያ አድራሻ አጠቀቀሙ</li>
+                        <li><i class="bi bi-check-circle-fill"></i> Video/Design ቅናሽ</li>
+                    </ul>
+                    <a href="{{ url_for('public_book') }}" class="btn-outline-white" style="font-size:13px; padding:9px 20px; width:100%; justify-content:center;">ይያዙ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:var(--navy2);" id="testimonials">
+    <div class="section-inner">
+        <div class="section-title">
+            <span class="tag">Testimonials</span>
+            <h2>ደንበኞቻችን <span>ምን ይላሉ?</span></h2>
+        </div>
+        <div class="row g-4">
+            {% for t in testimonials %}
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        {% for i in range(t.rating) %}<i class="bi bi-star-fill"></i>{% endfor %}
+                    </div>
+                    <p>"{{ t.message }}"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">{{ t.name[0] }}</div>
+                        <div>
+                            <div class="author-name">{{ t.name }}</div>
+                            <div class="author-role">{{ t.role }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+    <div class="section-inner">
+        <div class="section-title">
+            <span class="tag">Contact Us</span>
+            <h2>ያነጋግሩን</h2>
+            <p>ጥያቄ አለዎት? ቡድናችን ሁሌ ዝግጁ ነው</p>
+        </div>
+        <div class="row g-5">
+            <div class="col-lg-5">
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+                    <div>
+                        <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:4px;">ስልክ</div>
+                        <div style="font-size:18px; font-weight:700;">+251 94 229 4551</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+                    <div>
+                        <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:4px;">ኢሜይል</div>
+                        <div style="font-size:18px; font-weight:700;">+251 94 229 4551</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                    <div>
+                        <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:4px;">አድራሻ</div>
+                        <div style="font-size:16px; font-weight:700;">አዲስ አበባ፣ ኢትዮጵያ</div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:12px; margin-top:20px;">
+                    <a href="https://t.me/+251942294551" target="_blank"
+                       style="background:#229ED9; color:#fff; padding:12px 20px; border-radius:12px; text-decoration:none; font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px;">
+                        <i class="bi bi-telegram"></i> Telegram
+                    </a>
+                    <a href="https://wa.me/251942294551" target="_blank"
+                       style="background:#25D366; color:#fff; padding:12px 20px; border-radius:12px; text-decoration:none; font-weight:700; font-size:14px; display:flex; align-items:center; gap:8px;">
+                        <i class="bi bi-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div style="background:var(--navy2); border-radius:20px; padding:32px; border:1px solid rgba(255,255,255,0.06);">
+                    <h5 style="font-weight:700; margin-bottom:20px;">ቦታ ምዝገባ →</h5>
+                    <p style="color:rgba(255,255,255,0.5); font-size:14px; margin-bottom:20px;">
+                        ቦታ ለማስያዝ ወደ ምዝገባ ገጽ ይሂዱ ወይም ቀጥታ ያነጋግሩን
+                    </p>
+                    <a href="{{ url_for('public_book') }}" class="btn-primary-gold" style="font-size:15px; padding:14px 30px;">
+                        <i class="bi bi-calendar-check me-2"></i>አሁን ቦታ ይያዙ
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="row align-items-center">
+            <div class="col-md-4">
+                <a href="{{ url_for('home') }}" class="logo" style="text-decoration:none;">
+                    <div class="logo-icon">E</div>
+                    <div class="logo-text"><span>Ethio</span> Computer School</div>
+                </a>
+            </div>
+            <div class="col-md-4 text-center">
+                <p style="color:rgba(255,255,255,0.3); font-size:13px; margin:10px 0;">
+                    © 2024 Ethio Computer School Hub. All rights reserved.
+                </p>
+            </div>
+            <div class="col-md-4 text-end">
+                <a href="{{ url_for('admin_login') }}" style="color:rgba(255,255,255,0.2); font-size:12px; text-decoration:none;">
+                    <i class="bi bi-lock me-1"></i>Admin
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- FLOATING -->
+<div class="float-btns">
+    <a href="https://t.me/+251942294551" target="_blank" class="float-btn telegram">
+        <i class="bi bi-telegram"></i> Telegram
+    </a>
+    <a href="https://wa.me/251942294551" target="_blank" class="float-btn whatsapp">
+        <i class="bi bi-whatsapp"></i> WhatsApp
+    </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

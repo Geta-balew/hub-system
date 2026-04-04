@@ -88,8 +88,18 @@
             <a class="nav-link {% if request.endpoint == 'bookings' %}active{% endif %}" href="{{ url_for('bookings') }}">
                 <i class="bi bi-calendar-check"></i> ቦታ ምዝገባ
             </a>
+            <a class="nav-link {% if request.endpoint == 'testimonials' %}active{% endif %}" href="{{ url_for('testimonials') }}">
+                <i class="bi bi-chat-quote"></i> Testimonials
+            </a>
             <a class="nav-link {% if request.endpoint == 'reports' %}active{% endif %}" href="{{ url_for('reports') }}">
                 <i class="bi bi-bar-chart"></i> ሪፖርት
+            </a>
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 10px 20px;">
+            <a class="nav-link" href="{{ url_for('home') }}" target="_blank">
+                <i class="bi bi-globe"></i> ዌብሳይት
+            </a>
+            <a class="nav-link text-danger" href="{{ url_for('admin_logout') }}">
+                <i class="bi bi-box-arrow-right"></i> ውጣ
             </a>
         </nav>
         <div style="position: absolute; bottom: 20px; left: 20px; right: 20px;">

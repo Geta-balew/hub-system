@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ክፍያ ተቀብሏል — Ethio CS Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root { --navy:#0d1b2e; --gold:#f5a623; }
+        body { background:var(--navy); color:#fff; font-family:'Segoe UI',sans-serif;
+               min-height:100vh; display:flex; align-items:center; justify-content:center; }
+        .success-card { background:#162033; border:1px solid rgba(255,255,255,0.07);
+            border-radius:24px; padding:50px 40px; max-width:500px; width:100%; text-align:center; }
+        .check-icon { width:90px; height:90px; background:rgba(40,167,69,0.15);
+            border-radius:50%; display:inline-flex; align-items:center; justify-content:center;
+            font-size:42px; margin-bottom:24px; border:3px solid rgba(40,167,69,0.3); }
+        h2 { font-size:26px; font-weight:800; margin-bottom:10px; }
+        p { color:rgba(255,255,255,0.5); font-size:15px; line-height:1.7; }
+        .booking-ref { background:rgba(245,166,35,0.1); border:1px solid rgba(245,166,35,0.2);
+            border-radius:12px; padding:14px 20px; margin:20px 0; }
+        .booking-ref .label { font-size:12px; color:rgba(255,255,255,0.4); }
+        .booking-ref .value { font-size:22px; font-weight:800; color:var(--gold); }
+        .steps { text-align:left; margin:24px 0; }
+        .step-item { display:flex; align-items:flex-start; gap:12px; margin-bottom:14px; }
+        .step-num { width:28px; height:28px; background:var(--gold); color:#0d1b2e;
+            border-radius:50%; display:flex; align-items:center; justify-content:center;
+            font-weight:800; font-size:13px; flex-shrink:0; }
+        .step-text { font-size:13px; color:rgba(255,255,255,0.6); padding-top:4px; }
+        .btn-home { background:linear-gradient(135deg,var(--gold),#ffb800);
+            color:#0d1b2e; border:none; padding:13px 30px; border-radius:50px;
+            font-weight:800; font-size:15px; text-decoration:none; display:inline-block; }
+        .btn-home:hover { color:#0d1b2e; transform:translateY(-2px); }
+    </style>
+</head>
+<body>
+<div class="success-card">
+    <div class="check-icon">✅</div>
+    <h2>ደረሰኝ ተቀብሏል!</h2>
+    <p>የ Chapa ክፍያ ስክሪንሾትዎ ተቀብሏል። ቡድናችን እያረጋገጠ ነው — በቅርቡ ያነጋግርዎታል።</p>
+
+    <div class="booking-ref">
+        <div class="label">Booking Reference</div>
+        <div class="value">#{{ booking_id }}</div>
+    </div>
+
+    <div class="steps">
+        <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-text"><strong>ምዝገባ ተጠናቋል</strong> — ቦታዎ ተይዟል</div>
+        </div>
+        <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-text"><strong>ደረሰኝ ተላልፏል</strong> — ቡድናችን እያረጋገጠ ነው</div>
+        </div>
+        <div class="step-item">
+            <div class="step-num" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);">3</div>
+            <div class="step-text" style="color:rgba(255,255,255,0.3);">ያነጋግርዎታል — ማረጋገጫ ይደርሰዎታል</div>
+        </div>
+    </div>
+
+    <a href="/" class="btn-home">
+        <i class="bi bi-house me-2"></i>ወደ ዋና ገጽ
+    </a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
